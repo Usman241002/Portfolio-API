@@ -7,7 +7,7 @@ import java.time.LocalDate;
 @Table(name = "SKILLS")
 public class Skill {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     @Column(name = "NAME")
     private String name;

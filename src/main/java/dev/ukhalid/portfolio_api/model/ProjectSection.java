@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 @Table(name = "PROJECT_SECTIONS")
 public class ProjectSection {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     @ManyToOne
     @JoinColumn(name = "PROJECT_ID")

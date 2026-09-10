@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Table(name = "EDUCATION")
 public class Education {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     @Column(name = "TITLE")
     private String title;
