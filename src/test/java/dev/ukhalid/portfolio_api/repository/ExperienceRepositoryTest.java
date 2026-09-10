@@ -29,7 +29,7 @@ public class ExperienceRepositoryTest {
         experience.setEndDate(null);
         experience.setDescription("Software engineering and digital solutions development.");
 
-        return experienceRepository.save(experience);
+        return this.experienceRepository.save(experience);
     }
 
     List<Experience> seedMultipleExperience() {
