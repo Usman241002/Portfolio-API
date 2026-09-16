@@ -16,11 +16,10 @@ public class ProfileService {
     }
 
     @GetMapping
-    public Optional<Profile> getProfile() {
-        if (this.profileRepository.findById(1).isEmpty()) {
-            return null;
-        }
-        return this.profileRepository.findById(1);
+    public Profile getProfile() {
+        Optional<Profile> retrievedProfileOptional = this.profileRepository.findById(1);
+
+        return retrievedProfileOptional.orElse(null);
     }
 
     @PutMapping

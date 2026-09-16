@@ -16,7 +16,7 @@ public class ProfileController {
     }
 
     @GetMapping
-    public Optional<Profile> getProfile() {
+    public Profile getProfile() {
         return this.profileService.getProfile();
     }
 
