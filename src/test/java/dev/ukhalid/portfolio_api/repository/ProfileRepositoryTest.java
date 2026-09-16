@@ -35,6 +35,19 @@ public class ProfileRepositoryTest {
     }
 
     @Test
+    void shouldReturnEmptyWhenProfileDoesNotExist() {
+        // Arrange
+        int nonExistentId = 999;
+
+        // Act
+        Optional<Profile> retrievedProfile =
+                this.profileRepository.findById(nonExistentId);
+
+        // Assert
+        assertTrue(retrievedProfile.isEmpty());
+    }
+
+    @Test
     void shouldRetrieveProfile() {
         //Arrange
         Profile profile = this.seedProfile();
@@ -76,5 +89,4 @@ public class ProfileRepositoryTest {
 
         assertEquals("Test Value", retrievedProfile.getName());
     }
-
 }

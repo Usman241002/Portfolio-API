@@ -32,7 +32,7 @@ public class ExperienceRepositoryTest {
         return this.experienceRepository.save(experience);
     }
 
-    List<Experience> seedMultipleExperience() {
+    List<Experience> seedMultipleExperiences() {
         Experience softwareEngineer = new Experience();
 
         softwareEngineer.setTitle("Software Engineer");
@@ -54,11 +54,22 @@ public class ExperienceRepositoryTest {
         freelanceDeveloper.setEndDate(null);
         freelanceDeveloper.setDescription("Developing websites and software solutions for small businesses.");
 
-
         return List.of(
                 experienceRepository.save(softwareEngineer),
                 experienceRepository.save(freelanceDeveloper)
         );
+    }
+
+    @Test
+    void shouldReturnEmptyWhenExperienceDoesNotExist() {
+        // Arrange
+        int nonExistentId = 999;
+
+        // Act
+        Optional<Experience> retrievedExperience = this.experienceRepository.findById(nonExistentId);
+
+        // Assert
+        assertTrue(retrievedExperience.isEmpty());
     }
 
     @Test
@@ -77,8 +88,8 @@ public class ExperienceRepositoryTest {
     }
 
     @Test
-    void shouldRetrieveAllExperience() {
-        List<Experience> experiences = this.seedMultipleExperience();
+    void shouldRetrieveAllExperiences() {
+        List<Experience> experiences = this.seedMultipleExperiences();
 
         Iterable<Experience> retrievedAllExperience = experienceRepository.findAll();
 
