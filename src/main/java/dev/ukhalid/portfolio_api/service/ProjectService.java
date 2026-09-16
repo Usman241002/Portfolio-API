@@ -11,7 +11,6 @@ import java.util.Optional;
 public class ProjectService {
     private final ProjectRepository projectRepository;
 
-
     public ProjectService(final ProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }

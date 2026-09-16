@@ -1,6 +1,7 @@
 package dev.ukhalid.portfolio_api.repository;
 
 import dev.ukhalid.portfolio_api.model.Education;
+import dev.ukhalid.portfolio_api.model.Skill;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -54,6 +55,18 @@ public class EducationRepositoryTest {
                 educationRepository.save(degree),
                 educationRepository.save(college)
         );
+    }
+
+    @Test
+    void shouldReturnEmptyWhenEducationDoesNotExist() {
+        // Arrange
+        int nonExistentId = 999;
+
+        // Act
+        Optional<Education> retrievedEducation = this.educationRepository.findById(nonExistentId);
+
+        // Assert
+        assertTrue(retrievedEducation.isEmpty());
     }
 
     @Test
