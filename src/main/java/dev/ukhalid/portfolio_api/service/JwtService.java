@@ -10,9 +10,12 @@ import javax.crypto.SecretKey;
 
 @Service
 public class JwtService {
-    private static final Long EXPIRATION_TIME = new Date().getTime() + 1000 * 60 * 60;
-    @Value("${jwt.secret}")
-    private String jwtSecret;
+    private static final long EXPIRATION_TIME = 1000 * 60 * 60;
+    private final String jwtSecret;
+
+    public JwtService(@Value("${jwt.secret}") String jwtSecret) {
+        this.jwtSecret = jwtSecret;
+    }
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
@@ -25,7 +28,7 @@ public class JwtService {
                 .signWith(getSigningKey())
                 .expiration(
                         new Date(
-                                 EXPIRATION_TIME
+                                System.currentTimeMillis() + EXPIRATION_TIME
                         )
                 )
                 .compact();

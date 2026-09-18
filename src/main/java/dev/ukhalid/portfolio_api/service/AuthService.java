@@ -14,37 +14,26 @@ public class AuthService {
 
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final String adminEmail;
+    private final String adminPassword;
 
-    @Value("${admin.email}")
-    private String adminEmail;
-
-    @Value("${admin.password}")
-    private String adminPassword;
-
-    public AuthService(PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthService(PasswordEncoder passwordEncoder, JwtService jwtService, @Value("${admin.email}") String adminEmail, @Value("${admin.password}") String adminPassword) {
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.adminEmail = adminEmail;
+        this.adminPassword = adminPassword;
     }
 
     public AuthResponse loginUser(LoginRequest loginRequest) {
-        boolean isEmailValid =
-                loginRequest.getEmail().equals(adminEmail);
+        boolean isEmailValid = loginRequest.getEmail().equals(adminEmail);
 
-        boolean isPasswordValid =
-                passwordEncoder.matches(
-                        loginRequest.getPassword(),
-                        adminPassword
-                );
+        boolean isPasswordValid = passwordEncoder.matches(loginRequest.getPassword(), adminPassword);
 
         if (!isEmailValid || !isPasswordValid) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Invalid email or password"
-            );
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
         String token = jwtService.generateToken();
 
         return new AuthResponse("Login Successful", token);
-
     }
 }
