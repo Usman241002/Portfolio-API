@@ -1,8 +1,6 @@
 package dev.ukhalid.portfolio_api.repository;
 
 import dev.ukhalid.portfolio_api.model.Project;
-import dev.ukhalid.portfolio_api.model.ProjectSection;
-import dev.ukhalid.portfolio_api.model.enums.ImagePosition;
 import dev.ukhalid.portfolio_api.model.enums.ProjectStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,26 +40,6 @@ public class ProjectRepositoryTest {
 
         project.setIsFeatured(true);
         project.setIsKodonProject(false);
-
-        ProjectSection section1 = new ProjectSection();
-        section1.setDisplayIndex(0);
-        section1.setImageUrl("dashboard.png");
-        section1.setImagePosition(ImagePosition.RIGHT);
-        section1.setContent("The dashboard allows users to view projects, monitor deadlines, " + "and see recently updated tasks.");
-
-        ProjectSection section2 = new ProjectSection();
-        section2.setDisplayIndex(1);
-        section2.setImageUrl("tasks.png");
-        section2.setImagePosition(ImagePosition.LEFT);
-        section2.setContent("Users can create tasks, assign them to team members, set priorities, " + "and track their progress.");
-
-        ProjectSection section3 = new ProjectSection();
-        section3.setDisplayIndex(2);
-        section3.setImageUrl(null);
-        section3.setImagePosition(ImagePosition.NONE);
-        section3.setContent("The application was designed with maintainability, responsive design, " + "and separation of frontend and backend concerns in mind.");
-
-        project.setSections(List.of(section1, section2, section3));
 
         return projectRepository.save(project);
     }
@@ -180,7 +158,6 @@ public class ProjectRepositoryTest {
         assertEquals(project.getThumbnailUrl(), retrievedProject.getThumbnailUrl());
         assertEquals(project.getIsFeatured(), retrievedProject.getIsFeatured());
         assertEquals(project.getIsKodonProject(), retrievedProject.getIsKodonProject());
-        assertEquals(project.getSections(), retrievedProject.getSections());
     }
 
     @Test

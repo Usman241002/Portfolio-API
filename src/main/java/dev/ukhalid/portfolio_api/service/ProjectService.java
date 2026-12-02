@@ -3,7 +3,6 @@ package dev.ukhalid.portfolio_api.service;
 import dev.ukhalid.portfolio_api.model.Project;
 import dev.ukhalid.portfolio_api.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
@@ -51,6 +50,7 @@ public class ProjectService {
         projectToUpdate.setDemoUrl(project.getDemoUrl());
         projectToUpdate.setIsFeatured(project.getIsFeatured());
         projectToUpdate.setIsKodonProject(project.getIsKodonProject());
+        projectToUpdate.setContent(project.getContent());
 
         return this.projectRepository.save(projectToUpdate);
     }

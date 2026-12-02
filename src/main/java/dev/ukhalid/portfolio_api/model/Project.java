@@ -30,6 +30,8 @@ public class Project {
     private LocalDate endDate;
     @Column(name = "DESCRIPTION")
     private String description;
+    @Column(name = "CONTENT")
+    private String content;
     @Enumerated(EnumType.STRING)
     @Column(name = "STATUS")
     private ProjectStatus status = ProjectStatus.ONGOING;
@@ -44,12 +46,9 @@ public class Project {
     @Column(name = "IS_KODON_PROJECT")
     private boolean isKodonProject = false;
 
-    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ProjectSection> sections = new ArrayList<ProjectSection>();
-
     @ManyToMany
     @JoinTable(name = "PROJECT_SKILLS", joinColumns = @JoinColumn(name = "PROJECT_ID"), inverseJoinColumns = @JoinColumn(name = "SKILL_ID"))
-    private List<Skill> skills = new ArrayList<Skill>();
+    private List<Skill> skills = new ArrayList<>();
 
     public Integer getId() {
         return id;
@@ -171,28 +170,6 @@ public class Project {
         this.isKodonProject = isKodonProject;
     }
 
-    public List<ProjectSection> getSections() {
-        return this.sections;
-    }
-
-    public void setSections(List<ProjectSection> sections) {
-        this.sections.clear();
-
-        for (ProjectSection section : sections) {
-            this.addSection(section);
-        }
-    }
-
-    public void addSection(ProjectSection section) {
-        this.sections.add(section);
-        section.setProject(this);
-    }
-
-    public void removeSection(ProjectSection section) {
-        this.sections.remove(section);
-        section.setProject(null);
-    }
-
     public List<Skill> getSkills() {
         return this.skills;
     }
@@ -211,5 +188,13 @@ public class Project {
 
     public void removeSkill(Skill skill) {
         this.skills.remove(skill);
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
     }
 }

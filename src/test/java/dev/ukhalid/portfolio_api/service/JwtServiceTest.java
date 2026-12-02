@@ -15,7 +15,7 @@ public class JwtServiceTest {
             "my-super-secret-key-that-is-at-least-32-characters-long";
 
     @BeforeEach
-    void setUp() {
+    void setup() {
         this.jwtService = new JwtService(secret);
     }
 

@@ -5,13 +5,10 @@ import dev.ukhalid.portfolio_api.service.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Optional;
-
 @RestController
 @RequestMapping("/projects")
 public class ProjectController {
     private final ProjectService projectService;
-
 
     public ProjectController(final ProjectService projectService) {
         this.projectService = projectService;
